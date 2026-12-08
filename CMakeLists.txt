@@ -19,6 +19,8 @@ add_subdirectory(external/OpenSiv3D/Linux external/OpenSiv3D-build EXCLUDE_FROM_
 target_compile_options(Siv3D PRIVATE -msse4.2)
 
 add_subdirectory(src)
+add_subdirectory(tools)
+add_subdirectory(firmware)
 
 if(SIV3D_BUILD_UNIT_TEST)
     add_subdirectory(external/googletest EXCLUDE_FROM_ALL)

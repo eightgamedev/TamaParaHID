@@ -8,6 +8,9 @@ sudo apt-get install -y \
     git \
     pkg-config \
     nodejs \
+    clang \
+    lld \
+    llvm \
     libasound2-dev \
     libavcodec-dev \
     libavformat-dev \

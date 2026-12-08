@@ -136,3 +136,22 @@ add_gtest_executable(hello_UnitTest)
 cmake --build build -j
 ctest --test-dir build --output-on-failure
 ```
+
+## たまごっちパラダイスの入力を PC で受け取る (tama_hid)
+
+端末側プログラム (`firmware/tama_hid.c`) をたまごっちの RAM に読み込み、ボタンとホイールを UART で PC に送ります。
+PC 側の `tama_hid` がそれを uinput の仮想キーボードに変換します。
+通信の方式は [Paramix Studio](https://github.com/mameise/Paramix-Studio) (mameise, GPL-3.0-or-later) を元にしています。
+
+```bash
+cmake -S . -B build
+cmake --build build --target tama_hid tama_hid_firmware
+# たまごっちをダウンロード画面 (Planet, A, Connect, Download, Download) にしてから
+build/bin/tama_hid --load build/firmware/tama_hid.bin
+```
+
+- 読み込んだ後はゲームは動きません。実機のCボタンを1秒間長押しすると元の画面に戻ります (フラッシュには書き込みません)。
+- 読み込み済みなら `--load` なしで `build/bin/tama_hid` だけで入力を受け取れます。`--dry-run` で仮想キーボードを作らずにイベントを表示します。
+- キー割り当ては `config/tama_hid.conf` (`--config` で変更) に `A = KEY_LEFT` の形式で書きます。A、B、WHEEL_PRESS、WHEEL_UP、WHEEL_DOWNを割り当てられます。Cは実機を元の画面に戻すためのボタンとして予約されています。
+- 権限: `/dev/ttyUSB0` には `dialout` グループ、`/dev/uinput` には書き込み権限 (`sudo modprobe uinput` と udev ルールなど) が必要です。
+- 端末側プログラムの実機での動作は未確認です。
