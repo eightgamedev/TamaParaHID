@@ -15,6 +15,15 @@ SDK は `external/OpenSiv3D` の Git サブモジュールから共有します�
 
 ## セットアップ
 
+Ubuntu で初回に必要なパッケージをインストールします（sudo 権限が必要です）。
+パッケージのバージョンは Ubuntu のリポジトリに依存します。
+Ubuntu 24.04 の Node.js 18 で Paramix Studio の単体テストを実行する場合は、
+`node --experimental-global-webcrypto external/Paramix-Studio/test/unit_test.js` を使います。
+
+```bash
+./scripts/install_dependensies.sh
+```
+
 ```bash
 git submodule update --init --recursive
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
@@ -95,9 +104,6 @@ int main()
 実行ファイルは `build/bin/hello_test` に生成されます。
 変更後は、セットアップのビルド手順を実行し、最後に
 `ctest --test-dir build --output-on-failure` でテストを実行します。
-
-OpenSiv3D に必要な Ubuntu パッケージは別途インストールしてください。
-詳しくは OpenSiv3D 公式の Linux ビルド手順を確認してください。
 
 ## GoogleTest の単体テストを追加する
 
